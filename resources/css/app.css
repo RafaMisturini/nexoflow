@@ -1,12 +1,59 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
+@layer base {
+    :root { --industrial-accent: #276477; --industrial-ink: #262a27; --industrial-line: #d7dad4; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; }
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Shared industrial finish for application and authentication screens. */
+.industrial-theme { background: #f0f1ec; color: var(--industrial-ink); }
+.industrial-sidebar { background: #202321; color: #e6e8e2; display: flex; flex-direction: column; border-right: 1px solid #363b36; }
+.industrial-brand { display: flex; align-items: center; gap: 12px; padding: 28px 24px; border-bottom: 1px solid #3a3e39; }
+.industrial-brand strong { display: block; font-size: 22px; letter-spacing: -.7px; }
+.industrial-brand small { display: block; margin-top: 3px; color: #a8afa5; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+.industrial-mark { display: grid; place-items: center; width: 36px; height: 38px; background: #276477; color: #fff; font-size: 23px; font-weight: 800; }
+.industrial-nav { padding: 20px 12px; }
+.industrial-nav-link, .industrial-nav-placeholder { display: block; padding: 11px 16px; font-size: 14px; border-left: 2px solid transparent; }
+.industrial-nav-link { color: #cbd0c7; transition: background-color .15s; }
+.industrial-nav-link:hover { background: #30352f; color: white; }
+.industrial-nav-link.is-active { background: #263c42; border-left-color: #59a6bc; color: #9dd4e2; }
+.industrial-nav-placeholder { color: #939c90; }
+.industrial-nav-label { margin: 26px 18px 8px; color: #a5ada1; font: 10px Consolas, monospace; text-transform: uppercase; letter-spacing: .16em; }
+.industrial-sidebar-footer { margin-top: auto; padding: 22px 24px; border-top: 1px solid #3a3e39; color: #a5ada1; font: 9px Consolas, monospace; letter-spacing: .08em; }
+.industrial-header { min-height: 82px; padding: 20px 32px; background: #fafbf7; border-bottom: 1px solid var(--industrial-line); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.industrial-header h2 { font-size: 16px; }
+.industrial-logout { border: 1px solid #c6cbc0; padding: 7px 13px; font-size: 12px; color: #42493d; }
+.industrial-logout:hover { background: #e8ebe2; }
+.industrial-main { padding: 32px; }
+.industrial-theme .rounded-lg, .industrial-theme .rounded-xl, .industrial-theme .rounded-md { border-radius: 3px; }
+.industrial-theme .shadow-sm, .industrial-theme .shadow-md, .industrial-theme .shadow { box-shadow: none; }
+.industrial-theme .bg-white { background-color: #fafbf7; border: 1px solid var(--industrial-line); }
+.industrial-theme .bg-gray-100 { background-color: #f0f1ec; }
+.industrial-theme .bg-gray-50 { background-color: #e9ece4; }
+.industrial-theme .bg-blue-600, .industrial-theme .bg-indigo-600, .industrial-theme .bg-gray-800 { background-color: var(--industrial-accent); }
+.industrial-theme .hover\:bg-blue-700:hover, .industrial-theme .hover\:bg-indigo-700:hover, .industrial-theme .hover\:bg-gray-700:hover { background-color: #1d4d5c; }
+.industrial-theme .text-blue-600, .industrial-theme .text-indigo-600 { color: #276477; }
+.industrial-theme .text-gray-400 { color: #71796c; }
+.industrial-theme .text-gray-500 { color: #646d5e; }
+.industrial-theme .text-gray-800, .industrial-theme .text-gray-900 { color: #262a27; }
+.industrial-theme table th { color: #555f4e; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.industrial-theme table td { font-size: 14px; }
+.industrial-theme tbody tr:hover { background: #f1f3ec; }
+.industrial-theme input:not([type=checkbox]):not([type=radio]), .industrial-theme select, .industrial-theme textarea { border-color: #b5bdae; border-radius: 3px; background-color: #fff; }
+.industrial-theme input[type=checkbox], .industrial-theme input[type=radio] { color: var(--industrial-accent); }
+.industrial-theme input:focus, .industrial-theme select:focus, .industrial-theme textarea:focus { border-color: var(--industrial-accent); --tw-ring-color: var(--industrial-accent); }
+.industrial-theme a:focus-visible, .industrial-theme button:focus-visible { outline: 2px solid #276477; outline-offset: 4px; }
+.industrial-theme .text-3xl { font-family: Consolas, monospace; font-variant-numeric: tabular-nums; }
+.industrial-theme .grid > .bg-white { border-top: 3px solid #929d87; }
+.industrial-theme .grid > .bg-white:first-child { border-top-color: #276477; }
+@media (max-width: 767px) {
+    .industrial-brand { padding: 20px; }
+    .industrial-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; }
+    .industrial-nav-label, .industrial-nav-placeholder, .industrial-sidebar-footer { display: none; }
+    .industrial-nav-link { padding: 10px 12px; }
+    .industrial-header { padding: 18px 20px; flex-wrap: wrap; }
+    .industrial-main { padding: 24px 16px; }
+    .industrial-main > div > .flex { flex-wrap: wrap; gap: 16px; }
 }
