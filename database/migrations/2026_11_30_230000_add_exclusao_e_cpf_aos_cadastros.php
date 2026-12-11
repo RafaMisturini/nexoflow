@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('produtos', fn (Blueprint $table) => $table->softDeletes());
+        Schema::table('colaboradores', function (Blueprint $table) {
+            $table->softDeletes();
+            $table->string('cpf', 11)->nullable()->unique();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('produtos', fn (Blueprint $table) => $table->dropSoftDeletes());
+        Schema::table('colaboradores', function (Blueprint $table) {
+            $table->dropSoftDeletes();
+            $table->dropUnique(['cpf']);
+            $table->dropColumn('cpf');
+        });
+    }
+};

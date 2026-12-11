@@ -33,7 +33,7 @@ class SetorController extends Controller
     {
         $this->verificarGerente();
 
-        return view('setores.create');
+        return view('setores.formulario', ['setor' => new Setor]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -68,7 +68,7 @@ class SetorController extends Controller
     {
         $this->verificarGerente();
 
-        return view('setores.edit', compact('setor'));
+        return view('setores.formulario', compact('setor'));
     }
 
     public function update(Request $request, Setor $setor): RedirectResponse
@@ -110,6 +110,6 @@ class SetorController extends Controller
 
         return redirect()
             ->route('setores.index')
-            ->with('success', 'Setor excluído com sucesso!');
+            ->with('success', 'Setor excluído com sucesso!')->with('acao', 'exclusao');
     }
 }

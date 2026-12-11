@@ -5,6 +5,18 @@
 
     <div class="max-w-7xl mx-auto">
 
+        <form action="{{ route('produtos.index') }}" class="bg-white rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3">
+            @if($excluidos)<input type="hidden" name="excluidos" value="1">@endif
+            <div class="flex-1 min-w-0">
+                <label for="busca" class="block text-sm font-medium mb-2">Descrição ou referência</label>
+                <input id="busca" name="busca" type="search" maxlength="150" value="{{ $busca }}" class="block w-full">
+            </div>
+            <button class="bg-blue-600 text-white px-5 py-3 rounded-lg">Pesquisar</button>
+            <a href="{{ route('produtos.index') }}" class="injetora-acao">Limpar</a>
+        </form>
+
+        <div class="flex gap-4 mb-5"><a href="{{ route('produtos.index') }}" class="{{ !$excluidos ? 'font-bold' : 'text-gray-500' }}">Cadastros</a><a href="{{ route('produtos.index', ['excluidos' => 1]) }}" class="{{ $excluidos ? 'font-bold' : 'text-gray-500' }}">Excluídos</a></div>
+        <x-aviso-restauracao tipo="produtos" />
         <div class="flex justify-between items-center mb-6">
             <div>
                 <h2 class="text-2xl font-bold text-gray-800">
@@ -12,7 +24,7 @@
                 </h2>
 
                 <p class="text-gray-500 mt-1">
-                    Gerencie os modelos de cubas e pias da empresa.
+                    Gerencie os modelos de cubas e tampos da empresa.
                 </p>
             </div>
 
@@ -22,17 +34,7 @@
             </a>
         </div>
 
-        @if (session('success'))
-            <div class="bg-green-100 text-green-800 p-4 rounded-lg mb-5">
-                {{ session('success') }}
-            </div>
-        @endif
 
-        @if (session('error'))
-            <div class="bg-red-100 text-red-800 p-4 rounded-lg mb-5">
-                {{ session('error') }}
-            </div>
-        @endif
 
         <div class="bg-white rounded-xl shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
@@ -40,8 +42,8 @@
 
                     <thead class="bg-gray-50 border-b">
                         <tr>
-                            <th class="px-6 py-4">Código</th>
-                            <th class="px-6 py-4">Nome</th>
+                            <th class="px-6 py-4">Referência</th>
+                            <th class="px-6 py-4">Descrição</th>
                             <th class="px-6 py-4">Tipo</th>
                             <th class="px-6 py-4">Valor de Referência</th>
                             <th class="px-6 py-4">Situação</th>
@@ -57,15 +59,15 @@
                                 </td>
 
                                 <td class="px-6 py-4 font-medium text-gray-800">
-                                    {{ $produto->nome }}
+                                    {{ $produto->nome ?? 'Sem descrição' }}
                                 </td>
 
                                 <td class="px-6 py-4 text-gray-600">
-                                    {{ ucfirst($produto->tipo_produto) }}
+                                    {{ \App\Support\TipoProduto::rotulo($produto->tipo_produto) }}
                                 </td>
 
                                 <td class="px-6 py-4 text-gray-700">
-                                    R$ {{ number_format($produto->valor_referencia, 2, ',', '.') }}
+                                    {{ $produto->valor_referencia === null ? 'Não informado' : 'R$ '.number_format($produto->valor_referencia, 2, ',', '.') }}
                                 </td>
 
                                 <td class="px-6 py-4">
@@ -81,28 +83,7 @@
                                 </td>
 
                                 <td class="px-6 py-4">
-                                    <div class="flex justify-end gap-4">
-
-                                        <a href="{{ route('produtos.edit', $produto) }}"
-                                           class="text-blue-600 hover:underline">
-                                            Editar
-                                        </a>
-
-                                        @if ($produto->ativo)
-                                            <form action="{{ route('produtos.destroy', $produto) }}"
-                                                  method="POST"
-                                                  onsubmit="return confirm('Deseja realmente desativar este produto?')">
-                                                @csrf
-                                                @method('DELETE')
-
-                                                <button type="submit"
-                                                        class="text-red-600 hover:underline">
-                                                    Desativar
-                                                </button>
-                                            </form>
-                                        @endif
-
-                                    </div>
+                                    <x-acoes-cadastro :registro="$produto" tipo="produtos" />
                                 </td>
                             </tr>
                         @empty

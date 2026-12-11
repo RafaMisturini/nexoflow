@@ -14,17 +14,19 @@ class Producao extends Model
         'usuario_id',
         'tipo_produto',
         'quantidade',
-        'data_producao'
+        'data_producao',
+        'dias_equivalentes',
     ];
 
     protected $casts = [
         'quantidade' => 'integer',
-        'data_producao' => 'date'
+        'dias_equivalentes' => 'decimal:1',
+        'data_producao' => 'date',
     ];
 
     public function colaborador(): BelongsTo
     {
-        return $this->belongsTo(Colaborador::class, 'colaborador_id');
+        return $this->belongsTo(Colaborador::class, 'colaborador_id')->withTrashed();
     }
 
     public function usuario(): BelongsTo

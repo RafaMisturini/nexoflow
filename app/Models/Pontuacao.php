@@ -14,18 +14,23 @@ class Pontuacao extends Model
         'usuario_id',
         'mes',
         'ano',
-        'pontuacao'
+        'criterios_registrados',
+        'observacoes',
+        'pontuacao',
+        'premio_dados',
     ];
 
     protected $casts = [
+        'criterios_registrados' => 'array',
+        'premio_dados' => 'array',
         'mes' => 'integer',
         'ano' => 'integer',
-        'pontuacao' => 'decimal:2'
+        'pontuacao' => 'decimal:2',
     ];
 
     public function colaborador(): BelongsTo
     {
-        return $this->belongsTo(Colaborador::class, 'colaborador_id');
+        return $this->belongsTo(Colaborador::class, 'colaborador_id')->withTrashed();
     }
 
     public function usuario(): BelongsTo

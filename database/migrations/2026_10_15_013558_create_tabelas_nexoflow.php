@@ -31,18 +31,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Metas de produção por tipo de peça
-        Schema::create('metas_producao', function (Blueprint $table) {
-            $table->id();
-            $table->enum('tipo_produto', ['cuba', 'pia']);
-            $table->decimal('media_diaria_meta', 10, 2);
-            $table->date('data_inicio');
-            $table->date('data_fim')->nullable();
-            $table->timestamps();
-
-            $table->index(['tipo_produto', 'data_inicio']);
-        });
-
         // Produção registrada pelos embaladores
         Schema::create('producoes', function (Blueprint $table) {
             $table->id();
@@ -123,7 +111,6 @@ return new class extends Migration
         Schema::dropIfExists('pontuacoes');
         Schema::dropIfExists('perdas');
         Schema::dropIfExists('producoes');
-        Schema::dropIfExists('metas_producao');
         Schema::dropIfExists('produtos');
 
         Schema::table('users', function (Blueprint $table) {

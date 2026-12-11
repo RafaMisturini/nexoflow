@@ -1,0 +1,13 @@
+@if($tipo === 'perdas')
+@include('perdas._estilo-tabela')
+@endif
+@if($tipo === 'premiacao')
+<style>
+.tabela-premiacao{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}.tabela-premiacao th,.tabela-premiacao td{border:1px solid #dce5de;padding:12px 14px;vertical-align:top}.tabela-premiacao thead th{background:#dfeae4;color:#294c3d;font-size:12px}.tabela-premiacao tbody tr:nth-child(even){background:#f6f9f6}.tabela-premiacao td:nth-child(2){font-weight:600;min-width:130px}.tabela-premiacao td:nth-child(4),.tabela-premiacao td:nth-child(5),.tabela-premiacao td:nth-child(6){text-align:right;white-space:nowrap}.tabela-premiacao td:nth-child(6){font-weight:700;color:#28513f;background:#eef5ef}.tabela-premiacao .situacao-aprovada{color:#286145;font-weight:600}.tabela-premiacao .situacao-rascunho{color:#8a6429;font-weight:600}
+@media print{.tabela-premiacao th,.tabela-premiacao td{padding:4px;font-size:9px}.tabela-premiacao td:nth-child(2){min-width:0}}
+</style>
+@if($pdf ?? false)<style>.tabela-premiacao th,.tabela-premiacao td{padding:4px;font-size:8px}.tabela-premiacao td:nth-child(2){min-width:0}.tabela-premiacao thead th{font-size:8px;overflow-wrap:normal;word-break:normal}.tabela-premiacao th:first-child,.tabela-premiacao th:nth-child(7),.tabela-premiacao th:nth-child(9){white-space:nowrap}</style>@endif
+@endif
+<table class="{{ $tipo === 'premiacao' ? 'tabela-premiacao' : '' }} w-full text-left {{ $tipo === 'perdas' ? 'tabela-perdas-relatorio' : '' }}"><thead class="bg-gray-50"><tr>@foreach($cabecalhos as $cabecalho)<th scope="col" class="p-4">{{ $cabecalho }}</th>@endforeach @if(($resumido ?? false) && !in_array($filtros['formato'] ?? 'tela', ['imprimir', 'pdf']))<th scope="col" class="p-4">Lançamentos</th>@endif</tr></thead><tbody class="divide-y">
+@forelse($linhas as $indice => $linha)<tr>@foreach($linha as $coluna => $celula)<td class="p-4 break-words {{ $tipo === 'premiacao' && $coluna === 6 ? ($celula === 'Aprovado' ? 'situacao-aprovada' : ($celula === 'Rascunho' ? 'situacao-rascunho' : '')) : '' }}">{{ $celula }}</td>@endforeach @if(($resumido ?? false) && !in_array($filtros['formato'] ?? 'tela', ['imprimir', 'pdf']))<td class="p-4"><a class="text-blue-600 underline whitespace-nowrap" href="{{ route('relatorios.index', array_merge($filtros, ['tipo' => 'producao', 'visao' => 'detalhado', 'formato' => 'tela', 'colaborador_id' => $registros[$indice]->colaborador_id])) }}">Ver lançamentos</a></td>@endif</tr>@empty<tr><td colspan="{{ count($cabecalhos) }}" class="p-8 text-center text-gray-500">Nenhum registro para os filtros selecionados.</td></tr>@endforelse
+</tbody></table>
